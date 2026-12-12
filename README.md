@@ -27,3 +27,8 @@ On Windows, run the generated `clock.exe` from Command Prompt or PowerShell. Use
 ## Notes
 
 The clock applies a fixed UTC+05:30 offset and does not use daylight-saving or local time-zone rules. To document an actual solar tracker, replace the source or update the project contents first.
+
+
+## Clock rollover limitation
+
+`digitalClock()` adjusts the hour and minute for IST but prints the UTC day, month and year. For example, at 20:00 UTC the clock displays 01:30 IST with the previous calendar date. The stopwatch uses a separate monotonic clock (`steady_clock`) to measure elapsed time.
